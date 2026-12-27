@@ -1477,6 +1477,36 @@ function FadeAndFind() {
     } catch {}
   };
 
+  // ── Reload listings when the map moves (pan/zoom to a new area) ──
+  const boundsFetchRef = useRef(0);
+  const handleBoundsChange = async (bounds) => {
+    setMapBounds(bounds);
+    const seq = ++boundsFetchRef.current;
+    try {
+      const url = `${SUPA_URL}/rest/v1/listings?lat=gte.${bounds.south}&lat=lte.${bounds.north}&lng=gte.${bounds.west}&lng=lte.${bounds.east}&select=*&limit=500`;
+      const dbResp = await fetch(url, { headers: { "apikey": SUPA_KEY, "Authorization": `Bearer ${SUPA_KEY}` } });
+      if (!dbResp.ok || seq !== boundsFetchRef.current) return;
+      const raw = await dbResp.json();
+      if (seq !== boundsFetchRef.current) return;
+      const cLat = (bounds.north + bounds.south) / 2;
+      const cLng = (bounds.east + bounds.west) / 2;
+      const fresh = raw.map((r, i) => {
+        const l = transformListing(r, i);
+        if (l.lat && l.lng) {
+          const dLat = (l.lat - cLat) * 69;
+          const dLng = (l.lng - cLng) * 53;
+          l.distance = Math.round(Math.sqrt(dLat*dLat + dLng*dLng) * 10) / 10;
+        }
+        return l;
+      });
+      setLiveListings(prev => {
+        const byId = new Map((prev || []).map(l => [l.id, l]));
+        fresh.forEach(l => byId.set(l.id, l));
+        return [...byId.values()];
+      });
+    } catch {}
+  };
+
   // ── Load user data from Supabase when user logs in ──
   useEffect(() => {
     if (!user) return;
@@ -1697,7 +1727,7 @@ function FadeAndFind() {
         {activeTab==="map" && (
           <div style={{animation:"fadeIn 0.3s ease"}}>
             <div style={{padding:"12px 16px 0"}}>
-              <MapView allListings={liveListings} visibleIds={new Set(filteredListings.map(l=>l.id))} selectedId={selectedId} onSelect={setSelectedId} routeMode={routeMode} routeStops={routeStops} onBoundsChange={setMapBounds}/>
+              <MapView allListings={liveListings} visibleIds={new Set(filteredListings.map(l=>l.id))} selectedId={selectedId} onSelect={setSelectedId} routeMode={routeMode} routeStops={routeStops} onBoundsChange={handleBoundsChange}/>
             </div>
             {routeStops.length>0 && (
               <div style={{padding:"12px 16px 0"}}>
