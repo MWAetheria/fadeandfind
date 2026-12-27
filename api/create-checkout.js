@@ -35,6 +35,12 @@ export default async function handler(req, res) {
       client_reference_id: userId, // Supabase user ID — used in webhook
       success_url: "https://www.fadeandfind.com/app?upgraded=true",
       cancel_url: "https://www.fadeandfind.com/?upgrade=cancelled",
+      subscription_data: {
+  trial_period_days: 7,
+  metadata: {
+    supabase_user_id: userId,
+  },
+},
       metadata: {
         supabase_user_id: userId,
       },
