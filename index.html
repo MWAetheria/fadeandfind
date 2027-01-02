@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7RBR2W6X3L"></script>
 <script>
@@ -19,10 +18,21 @@
     navigator.serviceWorker.register('/sw.js');
   }
 </script>
+
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Fade & Find — Where Forgotten Things Find New Homes</title>
   <meta name="description" content="Discover estate sales, antique stores, auctions, and flea markets near you. Plan your route, save favorites, and hunt smarter."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Fade &amp; Find"/>
+  <meta property="og:title" content="Fade &amp; Find — Where Forgotten Things Find New Homes"/>
+  <meta property="og:description" content="Estate sales, antique stores, flea markets, auctions &amp; thrift stores on one free map. Drag the map anywhere and hunt smarter."/>
+  <meta property="og:url" content="https://fadeandfind.com/"/>
+  <meta property="og:image" content="https://fadeandfind.com/icon-192.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Fade &amp; Find — Where Forgotten Things Find New Homes"/>
+  <meta name="twitter:description" content="Estate sales, antique stores, flea markets, auctions &amp; thrift stores on one free map."/>
+  <meta name="twitter:image" content="https://fadeandfind.com/icon-192.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
@@ -586,7 +596,7 @@
       box-shadow: 0 8px 24px rgba(196,146,42,0.35);
     }
 
-    /* ── Appraiser feature ── */
+    /* ── Coming soon feature ── */
     .appraiser {
       position: relative;
       z-index: 1;
@@ -981,8 +991,8 @@
       <div class="feature">
         <div class="feature-icon">⏰</div>
         <div>
-          <h4>New Sale Alerts <span style="font-size:11px;background:#C4922A22;color:#C4922A;padding:2px 6px;border-radius:4px;font-family:var(--ff-mono)">Premium</span></h4>
-          <p>Get notified the moment new estate sales are added in your area. Never miss a sale near you again.</p>
+          <h4>Early Access <span style="font-size:11px;background:#C4922A22;color:#C4922A;padding:2px 6px;border-radius:4px;font-family:var(--ff-mono)">Premium</span></h4>
+          <p>See new estate sale listings 24 hours before they go public on EstateSales.NET. First dibs, always.</p>
         </div>
       </div>
     </div>
@@ -1008,10 +1018,7 @@
           <li>Basic route planning</li>
           <li>Been There tracker</li>
           <li>Community reports</li>
-          <li class="locked">Route optimization</li>
-          <li class="locked">Group sharing</li>
-          <li class="locked">Alerts & notifications</li>
-          <li class="locked">New sale alerts</li>
+          <li>2 free Appraiser photo IDs</li>
         </ul>
         <a href="/app" class="btn-pricing btn-pricing-free">Get Started Free</a>
       </div>
@@ -1028,10 +1035,12 @@
           <li>New listing alerts</li>
           <li>Tag search & filters</li>
           <li>Been-there archive</li>
-          <li>New sale alerts</li>
+          <li>24hr early access to sales</li>
+          <li>Unlimited Appraiser photo IDs</li>
           <li>Priority support</li>
         </ul>
-        <a href="/app" class="btn-pricing btn-pricing-paid">Start Free Trial</a>
+        <a href="/app" class="btn-pricing btn-pricing-paid">Start 7-Day Free Trial</a>
+        <div style="text-align:center;font-size:13px;opacity:.75;margin-top:8px">7 days free, then $4.99/month. Renews monthly. Cancel anytime.</div>
       </div>
     </div>
   </section>
@@ -1040,9 +1049,9 @@
   <div class="appraiser">
     <div class="appraiser-card">
       <div>
-        <div class="appraiser-label">Premium Feature</div>
+        <div class="appraiser-label">First 2 free · Unlimited with Premium</div>
         <h2>Meet <em>The Appraiser.</em></h2>
-        <p>Snap a photo of anything you find — a piece of furniture, a painting, a piece of pottery — and get instant AI-powered identification, estimated value, era, and tips on where to sell it. Your personal expert in your pocket.</p>
+        <p>Snap a photo of anything you find — a piece of furniture, a painting, a piece of pottery — and get instant AI-powered identification, estimated value, era, and tips on where to sell it. Your personal expert in your pocket. Your first 2 appraisals are free; Premium makes them unlimited.</p>
       </div>
       <div class="appraiser-demo">
         <div class="appraiser-demo-item">
@@ -1090,6 +1099,7 @@
         <a href="/terms">Terms of Service</a>
         <a href="/privacy">Privacy Policy</a>
         <a href="mailto:fadeandfind@proton.me">Contact</a>
+        <a href="https://www.facebook.com/profile.php?id=61597749317757" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1097,6 +1107,6 @@
       <span>Built with ❤️ for pickers everywhere.</span>
     </div>
   </footer>
-
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
